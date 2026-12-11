@@ -20,7 +20,7 @@ class ContactService:
         statement = select(Contact)
         return self.db.scalars(statement).all()
 
-    def update_contact(self, contact_id: int, data: ContactUpdate):
+    def update_contact(self, contact_id: int, data: ContactUpdate) -> Contact | None:
         statement = (
             update(Contact)
             .where(Contact.id == contact_id)
@@ -29,9 +29,15 @@ class ContactService:
                 email=data.email,
                 message=data.message,
             )
+            .returning(Contact)
         )
-        self.db.execute(statement)
+        updated_contact = self.db.execute(statement).scalar_one_or_none()
         self.db.commit()
+        return updated_contact
+
         
-    def delete_contact(self, contact_id: int):
-        statement = delete(Contact).where(Contact.id = contact_id)
+    def delete_contact(self, contact_id: int) -> bool:
+        statement = delete(Contact).where(Contact.id == contact_id)
+        result = self.db.execute(statement)
+        self.db.commit()
+        return result.rowcount == 0 # type: ignore
