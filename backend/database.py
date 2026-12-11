@@ -1,6 +1,6 @@
 import os
-from  dotenv import find_dotenv, load_dotenv
-from sqlalchemy.orm import declarative_base, sessionmaker, Session
+from dotenv import find_dotenv, load_dotenv
+from sqlalchemy.orm import declarative_base, sessionmaker
 from sqlalchemy import create_engine
 
 env_path = find_dotenv()
