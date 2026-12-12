@@ -40,4 +40,4 @@ class ContactService:
         statement = delete(Contact).where(Contact.id == contact_id)
         result = self.db.execute(statement)
         self.db.commit()
-        return result.rowcount == 0 # type: ignore
+        return result.rowcount > 0 # type: ignore false is success true

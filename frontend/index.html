@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Contact Message Manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="header">
+      <h1>Contact Message Manager</h1>
+      <h2>Create, view, update and manage contact messages.</h2>
+    </div>
+
+    <div class="form">
+      <h2>Add a contact message</h2>
+
+      <div id="inputs">
+        <div id="left_block">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Enter your name" />
+        </div>
+
+        <div id="right_block">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="Enter your email" />
+        </div>
+      </div>
+
+      <div id="message_block">
+        <label for="message">Message</label>
+        <textarea id="message" maxlength="500" placeholder="Enter your message..."></textarea>
+        <div class="char-counter">0 / 500 characters</div>
+      </div>
+
+      <div id="messaging_buttons">
+        <div id="submit_button">
+          <button type="submit">Submit Message</button>
+        </div>
+
+        <div class="clear_button">
+          <button type="reset">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="message-board">
+      <h2>Contact messages</h2>
+
+      <div class="clear_button">
+        <button type="button">Reset</button>
+      </div>
+
+      <div id="results_table">
+        <table>
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
